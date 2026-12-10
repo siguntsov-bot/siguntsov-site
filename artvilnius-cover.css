@@ -1,0 +1,3 @@
+.carousel-track.works>.work-artvilnius{flex-basis:72%;width:72%}
+.carousel-track .work-artvilnius .cover-frame{height:clamp(300px,58vh,696px)}
+@media(max-width:850px){.carousel-track.works>.work-artvilnius{flex-basis:94%;width:94%}.carousel-track .work-artvilnius .cover-frame{height:clamp(280px,44vh,430px)}}

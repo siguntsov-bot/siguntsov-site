@@ -1,0 +1,16 @@
+/* Project-specific exhibition context, work lists and programme notes. */
+.programme-content{margin:60px 0 72px;max-width:1100px;border-top:1px solid var(--line);padding-top:30px}
+.programme-content h2{font-size:clamp(25px,3vw,38px);font-weight:400;line-height:1.15;margin:0 0 24px}
+.programme-content>p{max-width:800px;line-height:1.55}
+.programme-content h3{font-size:24px;font-weight:400;line-height:1.2;margin:0 0 16px}
+.programme-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px;margin:28px 0}
+.programme-parts p,.programme-parts li{font-size:17px;line-height:1.55}
+.programme-parts ul{list-style:none;padding:0;margin:20px 0}.programme-parts li{margin:0 0 14px}
+.programme-meta{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px!important}
+.programme-list{margin:30px 0}.programme-list summary{cursor:pointer;padding:18px 0;border-block:1px solid var(--line);font-size:21px}
+.programme-list summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.programme-list ol{list-style:none;margin:0;padding:10px 0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.programme-list li{padding:20px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:7px;break-inside:avoid}
+.programme-author{font-size:16px}.programme-work{font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+.programme-source{font-size:14px;line-height:1.6}.programme-source a{text-underline-offset:4px}
+@media(max-width:600px){.programme-content{margin:40px 0;padding-top:24px}.programme-list ol{grid-template-columns:1fr}.programme-parts{gap:20px}.programme-content h3{font-size:22px}}

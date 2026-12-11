@@ -42,19 +42,25 @@
     </div>`;
   footer.prepend(section);
 
-  window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
-  window.LOCALE = locale;
-  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = copy.invalid;
-  window.REQUIRED_ERROR_MESSAGE = copy.required;
-  window.GENERIC_INVALID_MESSAGE = copy.invalid;
-  window.INVALID_NUMBER = copy.invalid;
-  window.INVALID_DATE = copy.invalid;
-  window.REQUIRED_MULTISELECT_MESSAGE = copy.required;
-  window.translation = { common: { selectedList: '{quantity} list selected', selectedLists: '{quantity} lists selected', selectedOption: '{quantity} selected', selectedOptions: '{quantity} selected' } };
-  window.AUTOHIDE = false;
-
-  const script = document.createElement('script');
-  script.defer = true;
-  script.src = 'https://sibforms.com/forms/end-form/build/main.js';
-  document.body.appendChild(script);
+  // Brevo's own script (sibforms main.js) crashed on this markup, so the form is sent here.
+  const form = section.querySelector('#sib-form');
+  const button = form.querySelector('button');
+  const successBox = section.querySelector('#success-message');
+  const errorBox = section.querySelector('#error-message');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    successBox.hidden = errorBox.hidden = true;
+    button.disabled = true;
+    try {
+      const response = await fetch(form.action + '?isAjax=1', { method: 'POST', body: new FormData(form) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error('rejected');
+      successBox.hidden = false;
+      form.reset();
+    } catch (error) {
+      errorBox.hidden = false;
+    } finally {
+      button.disabled = false;
+    }
+  });
 })();

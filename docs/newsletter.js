@@ -40,7 +40,14 @@
       </div>
       <p class="footer-newsletter-note">${copy.privacy} <a href="${locale === 'uk' ? '/uk/privacy/' : locale === 'fr' ? '/fr/privacy/' : '/privacy/'}">${copy.privacyLink}</a></p>
     </div>`;
-  footer.prepend(section);
+  const slot = document.querySelector('[data-newsletter-slot]');
+  if (slot) {
+    section.classList.add('in-page');
+    section.querySelector('.footer-newsletter-copy').remove();
+    slot.append(section);
+  } else {
+    footer.prepend(section);
+  }
 
   // Brevo's own script (sibforms main.js) crashed on this markup, so the form is sent here.
   const form = section.querySelector('#sib-form');

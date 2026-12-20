@@ -55,3 +55,5 @@ header .subscribe-link{text-decoration:underline;text-decoration-thickness:1px;t
 footer{flex-wrap:wrap}
 @media(max-width:520px){header .header-actions{gap:9px}header .subscribe-link,header .contact{font-size:12px}}
 @media(max-width:420px){header .header-actions{flex-wrap:wrap;justify-content:flex-end;row-gap:4px;min-width:0}header .name{font-size:14px;padding:5px 6px}header .language-switch{font-size:11px;gap:7px}}
+
+.cv-pdf-link+.cv-pdf-link{margin-left:22px}

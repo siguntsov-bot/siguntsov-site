@@ -1,0 +1,8 @@
+/* Bold display typography matches the nameplate and selected-project headings. */
+body header .name{font-family:'Arial Black',Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:-.055em;text-transform:uppercase;line-height:1}
+body:has(.project-editorial) header .name{font-weight:900;letter-spacing:-.055em}
+main h1{font-family:'Arial Black',Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:-.055em;text-transform:uppercase}
+
+/* Preserve whole words in the Earthmate heading at every viewport. */
+.project-head .earthmate-title{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:clamp(21px,2.05vw,30px)}
+@media(max-width:700px){.project-head .earthmate-title{font-size:clamp(21px,6.1vw,32px)}}

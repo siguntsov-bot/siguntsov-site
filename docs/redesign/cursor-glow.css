@@ -1,0 +1,4 @@
+/* Shared cursor effect, including pages with standalone layouts. */
+.cursor-glow{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;contain:strict}
+.cursor-glow span{position:absolute;left:0;top:0;width:var(--glow-size);height:var(--glow-size);border-radius:50%;background:radial-gradient(circle,rgba(149,255,103,.95) 0%,rgba(125,255,130,.4) 28%,rgba(110,255,160,0) 70%);will-change:transform,opacity}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-glow{display:none}}
